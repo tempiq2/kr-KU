@@ -17,7 +17,9 @@ def arguments(argv=None):
     parser.add_argument(
         "-i", "--input", required=True, help="source file path"
     )
-    parser.add_argument("-o", "--output", required=True, help="YAML output path")
+    parser.add_argument(
+        "-o", "--output", required=True, help="YAML output path"
+    )
     return parser.parse_args(argv)
 
 
