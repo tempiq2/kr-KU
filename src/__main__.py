@@ -14,7 +14,9 @@ def arguments(argv=None):
     parser = argparse.ArgumentParser(
         description="Translate the variant 18 configuration language to YAML"
     )
-    parser.add_argument("-i", "--input", required=True, help="source file path")
+    parser.add_argument(
+        "-i", "--input", required=True, help="source file path"
+    )
     parser.add_argument("-o", "--output", required=True, help="YAML output path")
     return parser.parse_args(argv)
 

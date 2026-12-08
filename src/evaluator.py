@@ -97,6 +97,8 @@ def evaluate_call(node, constants):
             return square_root(values[ZERO], node)
         if node.name == "pow" and len(values) == EXPECTED_POW_ARGS:
             return finite_result(values[0] ** values[1], node)
+    except EvaluationError:
+        raise
     except (ValueError, OverflowError, ZeroDivisionError) as error:
         error_at(node, f"invalid {node.name} operation: {error}")
     error_at(node, f"unknown function or incorrect arity: {node.name}")
